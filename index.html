@@ -1,41 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Biryanis &amp; Rolls – Reflex Challenge</title>
+  <title>Detailing Samurai – Reflex Challenge</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap');
 
     :root {
-      --lime: #c8d62e;
-      --lime-dark: #8a9a00;
-      --lime-glow: rgba(200,214,46,0.55);
-      --yellow: #f0e040;
-      --yellow-glow: rgba(240,224,64,0.4);
-      --silver: #e8e8c8;
-      --silver2: #999966;
-      --gold: #c8aa00;
-      --gold2: #f0cc20;
-      --bg: #050502;
-      --card: #0d0d04;
-      --border: #1e1e08;
-      --text: #f0f0d8;
-      --muted: #556622;
-      --green: #80ffb0;
+      --red: #e01515;
+      --red-dark: #9a0f0f;
+      --red-glow: rgba(224, 21, 21, 0.55);
+      --silver: #d0d0d0;
+      --silver2: #888;
+      --gold: #c9a020;
+      --gold2: #f5c842;
+      --bg: #070707;
+      --card: #111111;
+      --card2: #181818;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #666;
+      --green: #3ddc97;
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    /* ── Hex pattern background ── */
     body {
       background-color: var(--bg);
       background-image:
-        linear-gradient(rgba(200,214,46,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(200,214,46,0.025) 1px, transparent 1px),
-        radial-gradient(ellipse at 20% 0%, rgba(180,200,0,0.07) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 100%, rgba(200,160,0,0.06) 0%, transparent 50%);
-      background-size: 32px 32px, 32px 32px, auto, auto;
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49'%3E%3Cpath d='M14 0 L28 8 L28 22 L14 30 L0 22 L0 8 Z' fill='none' stroke='%23222' stroke-width='1'/%3E%3Cpath d='M14 19 L28 27 L28 41 L14 49 L0 41 L0 27 Z' fill='none' stroke='%23222' stroke-width='1'/%3E%3C/svg%3E");
       color: var(--text);
       font-family: 'Rajdhani', 'Segoe UI', sans-serif;
       min-height: 100vh;
@@ -45,14 +46,15 @@
       padding: 0 16px calc(60px + env(safe-area-inset-bottom, 0px));
     }
 
+    /* ── Top red stripe ── */
     .top-stripe {
       width: 100%;
       height: 4px;
-      background: linear-gradient(90deg, transparent, var(--lime), var(--yellow), transparent);
+      background: linear-gradient(90deg, transparent, var(--red), var(--red), transparent);
       margin-bottom: 28px;
-      box-shadow: 0 0 12px rgba(200,214,46,0.5);
     }
 
+    /* ── Logo + header ── */
     .logo-wrap {
       display: flex;
       flex-direction: column;
@@ -63,65 +65,77 @@
     .logo-img {
       width: 150px;
       height: 150px;
-      object-fit: cover;
-      border-radius: 50%;
-      filter: drop-shadow(0 0 18px rgba(200,214,46,0.5));
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 18px rgba(224, 21, 21, 0.6));
     }
 
+    /* Fallback logo drawn in CSS when image isn't found */
     .logo-fallback {
       width: 150px;
       height: 150px;
-      border: 3px solid var(--lime);
-      border-radius: 50%;
-      background: linear-gradient(160deg, #0d0d04, #050502);
+      border: 3px solid var(--red);
+      clip-path: polygon(50% 0%, 100% 20%, 100% 80%, 50% 100%, 0% 80%, 0% 20%);
+      background: linear-gradient(160deg, #1a1a1a, #0a0a0a);
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 3rem;
-      box-shadow: 0 0 30px var(--lime-glow), inset 0 0 20px rgba(200,214,46,0.1);
+      padding: 20px;
+      box-shadow: 0 0 30px var(--red-glow), inset 0 0 20px rgba(224, 21, 21, 0.15);
+    }
+
+    .logo-fallback .lf-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--silver);
+      line-height: 1.2;
+      letter-spacing: 0.05em;
+    }
+
+    .logo-fallback .lf-text span {
+      display: block;
+      color: var(--red);
+      font-size: 0.7rem;
+      margin-top: 2px;
     }
 
     .brand-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      text-align: center;
-      line-height: 1.3;
-      background: linear-gradient(180deg, #ffffff 0%, #c8d62e 60%, #8a9a00 100%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.12em;
+      background: linear-gradient(180deg, #e8e8e8 30%, #888 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      margin-top: 10px;
-      filter: drop-shadow(0 0 8px rgba(200,214,46,0.3));
+      margin-top: 6px;
     }
 
     .brand-sub {
       font-size: 0.72rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--lime);
+      color: var(--red);
       margin-top: 2px;
       margin-bottom: 28px;
-      opacity: 0.8;
     }
 
+    /* ── Divider ── */
     .divider {
       width: 100%;
       max-width: 480px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--lime), var(--yellow), transparent);
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
       margin-bottom: 16px;
-      opacity: 0.5;
     }
 
+    /* ── Target card ── */
     .target-card {
       width: 100%;
       max-width: 480px;
       background: var(--card);
-      border: 1px solid rgba(200,214,46,0.12);
-      border-top: 3px solid var(--lime);
+      border: 1px solid #2a0000;
+      border-top: 3px solid var(--red);
       border-radius: var(--radius);
       padding: 24px 24px 20px;
       text-align: center;
@@ -134,7 +148,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 50% -10%, rgba(200,214,46,0.06) 0%, transparent 65%);
+      background: radial-gradient(ellipse at 50% -10%, rgba(224, 21, 21, 0.1) 0%, transparent 65%);
       pointer-events: none;
     }
 
@@ -147,13 +161,14 @@
     }
 
     .target-time {
-      font-family: 'Share Tech Mono', 'Courier New', monospace;
-      font-size: 3.8rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4.5rem;
+      letter-spacing: 0.06em;
       line-height: 1;
-      color: var(--lime);
-      text-shadow: 0 0 18px var(--lime-glow), 0 0 40px rgba(200,214,46,0.2);
+      color: var(--red);
+      text-shadow:
+        0 0 18px var(--red-glow),
+        0 0 40px rgba(224, 21, 21, 0.3);
       margin-bottom: 10px;
     }
 
@@ -165,8 +180,8 @@
     }
 
     .badge {
-      background: rgba(200,214,46,0.06);
-      border: 1px solid rgba(200,214,46,0.15);
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
       border-radius: 100px;
       padding: 4px 12px;
       font-size: 0.72rem;
@@ -179,6 +194,7 @@
       color: var(--gold2);
     }
 
+    /* ── Tries bar ── */
     .tries-row {
       width: 100%;
       max-width: 480px;
@@ -190,8 +206,11 @@
       color: var(--muted);
     }
 
-    .tries-row strong { color: var(--text); }
+    .tries-row strong {
+      color: var(--text);
+    }
 
+    /* ── Timer display ── */
     .timer-wrap {
       width: 100%;
       max-width: 480px;
@@ -208,9 +227,11 @@
     .timer-wrap::after {
       content: '';
       position: absolute;
-      bottom: 0; left: 0; right: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--lime), transparent);
+      background: linear-gradient(90deg, transparent, var(--red), transparent);
       opacity: 0;
       transition: opacity 0.3s;
     }
@@ -221,15 +242,19 @@
     }
 
     @keyframes scanLine {
-      from { transform: translateX(-100%); }
-      to   { transform: translateX(100%); }
+      from {
+        transform: translateX(-100%);
+      }
+
+      to {
+        transform: translateX(100%);
+      }
     }
 
     .timer-display {
-      font-family: 'Share Tech Mono', 'Courier New', monospace;
-      font-size: 5.5rem;
-      font-weight: 400;
-      letter-spacing: 0.06em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      letter-spacing: 0.04em;
       line-height: 1;
       color: var(--silver);
       font-variant-numeric: tabular-nums;
@@ -238,32 +263,42 @@
 
     .timer-display.running {
       color: #ffffff;
-      text-shadow: 0 0 20px rgba(255,255,255,0.2);
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
     }
 
     .timer-display.won {
       color: var(--green);
-      text-shadow: 0 0 24px rgba(128,255,176,0.5);
+      text-shadow: 0 0 24px rgba(61, 220, 151, 0.5);
     }
 
     .timer-display.lost {
-      color: var(--lime);
-      text-shadow: 0 0 20px var(--lime-glow);
+      color: var(--red);
+      text-shadow: 0 0 20px var(--red-glow);
     }
 
     .timer-sep {
       display: inline-block;
-      color: var(--lime);
+      color: var(--red);
       opacity: 0.6;
       animation: blink 1s step-end infinite;
     }
 
     @keyframes blink {
-      0%, 100% { opacity: .6 }
-      50%       { opacity: .1 }
+
+      0%,
+      100% {
+        opacity: .6
+      }
+
+      50% {
+        opacity: .1
+      }
     }
 
-    .timer-display.running .timer-sep { animation: none; opacity: 1; }
+    .timer-display.running .timer-sep {
+      animation: none;
+      opacity: 1;
+    }
 
     .timer-unit {
       font-family: 'Rajdhani', sans-serif;
@@ -274,6 +309,7 @@
       text-transform: uppercase;
     }
 
+    /* ── Main button ── */
     .btn-wrap {
       width: 100%;
       max-width: 480px;
@@ -285,10 +321,9 @@
       padding: 20px;
       border: none;
       border-radius: var(--radius);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.14em;
       cursor: pointer;
       transition: transform 0.08s, box-shadow 0.1s;
       outline: none;
@@ -299,41 +334,57 @@
     #mainBtn::before {
       content: '';
       position: absolute;
-      top: 0; left: -100%;
-      width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
       transition: left 0.4s;
     }
 
-    #mainBtn:hover::before { left: 150%; }
+    #mainBtn:hover::before {
+      left: 150%;
+    }
 
     #mainBtn.state-start {
-      background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%);
-      color: #000;
-      box-shadow: 0 6px 28px var(--lime-glow), inset 0 1px 0 rgba(255,255,255,0.2);
+      background: linear-gradient(135deg, var(--red) 0%, #7a0000 100%);
+      color: #fff;
+      box-shadow: 0 6px 28px var(--red-glow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      border-top: 1px solid rgba(255, 80, 80, 0.5);
     }
 
     #mainBtn.state-stop {
-      background: linear-gradient(135deg, #fff 0%, #e8f080 100%);
-      color: #111100;
-      box-shadow: 0 6px 32px rgba(200,214,46,0.4);
+      background: linear-gradient(135deg, #fff 0%, #c0c0c0 100%);
+      color: #111;
+      box-shadow: 0 6px 32px rgba(255, 255, 255, 0.3);
       animation: stopPulse 0.8s ease-in-out infinite;
     }
 
     @keyframes stopPulse {
-      0%, 100% { box-shadow: 0 6px 32px rgba(200,214,46,0.3); }
-      50%       { box-shadow: 0 6px 48px rgba(200,214,46,0.65); }
+
+      0%,
+      100% {
+        box-shadow: 0 6px 32px rgba(255, 255, 255, 0.25);
+      }
+
+      50% {
+        box-shadow: 0 6px 48px rgba(255, 255, 255, 0.55);
+      }
     }
 
-    #mainBtn:active   { transform: scale(0.975); }
+    #mainBtn:active {
+      transform: scale(0.975);
+    }
+
     #mainBtn:disabled {
-      background: #1a1a06;
+      background: #1a1a1a;
       color: var(--muted);
       box-shadow: none;
       cursor: default;
       animation: none;
     }
 
+    /* ── Result card ── */
     .result-card {
       width: 100%;
       max-width: 480px;
@@ -346,8 +397,15 @@
     }
 
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .result-card.win {
@@ -358,24 +416,33 @@
     }
 
     .result-card.lose {
-      background: linear-gradient(135deg, #141400, #1a1a00);
-      border: 1px solid #2e2e00;
-      border-top: 3px solid var(--lime);
+      background: linear-gradient(135deg, #1a0808, #1e0c0c);
+      border: 1px solid #5a1515;
+      border-top: 3px solid var(--red);
       display: block;
     }
 
-    .result-icon  { font-size: 2.8rem; margin-bottom: 8px; }
-
-    .result-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
+    .result-icon {
+      font-size: 2.8rem;
       margin-bottom: 8px;
     }
 
-    .result-card.win  .result-title { color: var(--green); text-shadow: 0 0 16px rgba(128,255,176,0.4); }
-    .result-card.lose .result-title { color: var(--lime);  text-shadow: 0 0 16px var(--lime-glow); }
+    .result-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .result-card.win .result-title {
+      color: var(--green);
+      text-shadow: 0 0 16px rgba(61, 220, 151, 0.4);
+    }
+
+    .result-card.lose .result-title {
+      color: var(--red);
+      text-shadow: 0 0 16px var(--red-glow);
+    }
 
     .result-sub {
       font-size: 0.92rem;
@@ -384,8 +451,11 @@
       margin-bottom: 18px;
     }
 
-    .result-sub strong { color: var(--text); }
+    .result-sub strong {
+      color: var(--text);
+    }
 
+    /* Accuracy meter */
     .accuracy-label {
       font-size: 0.65rem;
       text-transform: uppercase;
@@ -396,23 +466,28 @@
     }
 
     .diff-bar-track {
-      background: #0a0a00;
+      background: #0a0a0a;
       border-radius: 100px;
       height: 8px;
       margin-bottom: 6px;
       overflow: hidden;
-      border: 1px solid #1e1e00;
+      border: 1px solid #222;
     }
 
     .diff-bar {
       height: 100%;
       border-radius: 100px;
-      transition: width 0.7s cubic-bezier(.22,.68,0,1.2);
+      transition: width 0.7s cubic-bezier(.22, .68, 0, 1.2);
       width: 0%;
     }
 
-    .result-card.win  .diff-bar { background: linear-gradient(90deg, #1a8a58, var(--green)); }
-    .result-card.lose .diff-bar { background: linear-gradient(90deg, var(--lime-dark), var(--lime)); }
+    .result-card.win .diff-bar {
+      background: linear-gradient(90deg, #1a8a58, var(--green));
+    }
+
+    .result-card.lose .diff-bar {
+      background: linear-gradient(90deg, var(--red-dark), var(--red));
+    }
 
     .diff-note {
       font-size: 0.72rem;
@@ -421,8 +496,9 @@
       margin-bottom: 20px;
     }
 
+    /* Win gift box */
     .gift-box {
-      background: #0d1a0d;
+      background: #0d1f12;
       border: 1px dashed #2d7a4a;
       border-radius: 10px;
       padding: 14px 18px;
@@ -432,24 +508,37 @@
       line-height: 1.6;
     }
 
-    .gift-box strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+    .gift-box strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
 
-    .auto-reset-wrap  { margin-top: 4px; }
+    .auto-reset-wrap {
+      margin-top: 4px;
+    }
 
     .auto-reset-bar {
       height: 3px;
-      background: var(--lime);
+      background: var(--red);
       border-radius: 100px;
       width: 100%;
       transform-origin: left;
       animation: none;
     }
 
-    .auto-reset-bar.running { animation: shrink 3s linear forwards; }
+    .auto-reset-bar.running {
+      animation: shrink 3s linear forwards;
+    }
 
     @keyframes shrink {
-      from { width: 100%; }
-      to   { width: 0%; }
+      from {
+        width: 100%;
+      }
+
+      to {
+        width: 0%;
+      }
     }
 
     .auto-reset-label {
@@ -460,7 +549,11 @@
       margin-top: 6px;
     }
 
-    .history-wrap  { width: 100%; max-width: 480px; }
+    /* ── History ── */
+    .history-wrap {
+      width: 100%;
+      max-width: 480px;
+    }
 
     .section-head {
       display: flex;
@@ -469,7 +562,11 @@
       margin-bottom: 12px;
     }
 
-    .section-head-line { flex: 1; height: 1px; background: var(--border); }
+    .section-head-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
     .section-head-text {
       font-size: 0.65rem;
@@ -498,19 +595,63 @@
       animation: slideUp 0.3s ease;
     }
 
-    .history-item .h-num  { color: var(--muted); width: 22px; flex-shrink: 0; }
-    .history-item .h-time { font-variant-numeric: tabular-nums; color: var(--text); font-weight: 600; flex: 1; padding-left: 8px; }
-    .history-item .h-diff { color: var(--muted); font-size: 0.78rem; }
-    .history-item .h-res  { font-weight: 700; letter-spacing: 0.05em; margin-left: 12px; min-width: 44px; text-align: right; }
+    .history-item .h-num {
+      color: var(--muted);
+      width: 22px;
+      flex-shrink: 0;
+    }
 
-    .history-item.h-win  .h-res { color: var(--green); }
-    .history-item.h-lose .h-res { color: var(--lime); }
+    .history-item .h-time {
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-weight: 600;
+      flex: 1;
+      padding-left: 8px;
+    }
 
-    #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+    .history-item .h-diff {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
-    footer { margin-top: 40px; font-size: 0.65rem; color: #333; letter-spacing: 0.1em; text-transform: uppercase; }
+    .history-item .h-res {
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-left: 12px;
+      min-width: 44px;
+      text-align: right;
+    }
 
-    .screen { display: none; width: 100%; }
+    .history-item.h-win .h-res {
+      color: var(--green);
+    }
+
+    .history-item.h-lose .h-res {
+      color: var(--red);
+    }
+
+    /* ── Confetti ── */
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 40px;
+      font-size: 0.65rem;
+      color: #333;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Screens ── */
+    .screen {
+      display: none;
+      width: 100%;
+    }
 
     .screen.active {
       display: flex;
@@ -518,22 +659,22 @@
       align-items: center;
     }
 
+    /* ── Registration screen ── */
     .reg-card {
       width: 100%;
       max-width: 480px;
       background: var(--card);
-      border: 1px solid rgba(200,214,46,0.12);
-      border-top: 3px solid var(--lime);
+      border: 1px solid #2a0000;
+      border-top: 3px solid var(--red);
       border-radius: var(--radius);
       padding: 28px 24px 24px;
       margin-bottom: 16px;
     }
 
     .reg-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.1em;
       color: var(--silver);
       margin-bottom: 4px;
     }
@@ -545,7 +686,9 @@
       line-height: 1.5;
     }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group {
+      margin-bottom: 16px;
+    }
 
     .form-label {
       display: block;
@@ -558,8 +701,8 @@
 
     .form-input {
       width: 100%;
-      background: #080800;
-      border: 1px solid #1e1e08;
+      background: #0d0d0d;
+      border: 1px solid #2a2a2a;
       border-radius: 10px;
       color: var(--text);
       font-family: 'Rajdhani', sans-serif;
@@ -572,45 +715,86 @@
       appearance: none;
     }
 
-    .form-input:focus    { border-color: var(--lime); }
-    .form-input::placeholder { color: #2a2a10; }
+    .form-input:focus {
+      border-color: var(--red);
+    }
+
+    .form-input::placeholder {
+      color: #444;
+    }
+
+    /* Date input fix for mobile */
+    .form-input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.4);
+    }
 
     .btn-submit {
       width: 100%;
       padding: 18px;
       border: none;
       border-radius: var(--radius);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%);
-      color: #000;
-      box-shadow: 0 6px 28px var(--lime-glow);
+      background: linear-gradient(135deg, var(--red) 0%, #7a0000 100%);
+      color: #fff;
+      box-shadow: 0 6px 28px var(--red-glow);
       margin-top: 8px;
       transition: transform 0.08s;
     }
 
-    .btn-submit:active   { transform: scale(0.97); }
+    .btn-submit:active {
+      transform: scale(0.97);
+    }
 
     .btn-submit:disabled {
-      background: #1a1a06;
+      background: #1a1a1a;
       color: var(--muted);
       box-shadow: none;
       cursor: default;
     }
 
-    .submit-status { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 10px; min-height: 18px; }
-    .submit-status.error { color: var(--lime); }
-    .submit-status.ok    { color: var(--green); }
+    .submit-status {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 18px;
+    }
 
-    .fade-out { animation: fadeOut 0.5s ease forwards; }
-    .fade-in  { animation: fadeIn  0.5s ease forwards; }
+    .submit-status.error {
+      color: var(--red);
+    }
 
-    @keyframes fadeOut { to   { opacity: 0; transform: translateY(-10px); } }
-    @keyframes fadeIn  { from { opacity: 0; transform: translateY(10px);  } }
+    .submit-status.ok {
+      color: var(--green);
+    }
 
+    /* ── Transition ── */
+    .fade-out {
+      animation: fadeOut 0.5s ease forwards;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+
+    /* ── Scratch Card Screen ── */
     .scratch-header {
       width: 100%;
       max-width: 480px;
@@ -619,16 +803,18 @@
     }
 
     .scratch-title {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.6rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.1em;
       color: var(--gold2);
-      text-shadow: 0 0 24px rgba(240,200,32,0.4);
+      text-shadow: 0 0 24px rgba(245, 200, 66, 0.4);
       margin-bottom: 4px;
     }
 
-    .scratch-sub { font-size: 0.82rem; color: var(--muted); }
+    .scratch-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
 
     .cards-grid {
       width: 100%;
@@ -647,12 +833,17 @@
       cursor: pointer;
       background: var(--card);
       border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
       transition: transform 0.15s;
     }
 
-    .card-item:not(.scratched):hover { transform: scale(1.03); }
-    .card-item.scratched { cursor: default; }
+    .card-item:not(.scratched):hover {
+      transform: scale(1.03);
+    }
+
+    .card-item.scratched {
+      cursor: default;
+    }
 
     .card-prize {
       position: absolute;
@@ -662,13 +853,19 @@
       align-items: center;
       justify-content: center;
       padding: 8px;
-      background: linear-gradient(135deg, #141400, #1c1c00);
+      background: linear-gradient(135deg, #0d1a0d, #121a0d);
       text-align: center;
     }
 
-    .card-prize.is-loser { background: linear-gradient(135deg, #0d0d04, #111100); }
+    .card-prize.is-loser {
+      background: linear-gradient(135deg, #1a0d0d, #1a1010);
+    }
 
-    .card-prize-icon  { font-size: 1.7rem; line-height: 1; margin-bottom: 3px; }
+    .card-prize-icon {
+      font-size: 1.7rem;
+      line-height: 1;
+      margin-bottom: 3px;
+    }
 
     .card-prize-name {
       font-family: 'Rajdhani', sans-serif;
@@ -679,15 +876,21 @@
       line-height: 1.25;
     }
 
-    .card-prize.is-loser .card-prize-name  { color: var(--muted); }
-    .card-prize.is-loser .card-prize-icon  { opacity: 0.45; }
+    .card-prize.is-loser .card-prize-name {
+      color: var(--muted);
+    }
+
+    .card-prize.is-loser .card-prize-icon {
+      opacity: 0.45;
+    }
 
     .card-num {
       position: absolute;
-      top: 5px; left: 7px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 0.55rem;
-      color: #555;
+      top: 5px;
+      left: 7px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.6rem;
+      color: #777;
       pointer-events: none;
       z-index: 2;
     }
@@ -702,12 +905,15 @@
       transition: opacity 0.35s;
     }
 
-    .card-canvas.fading { opacity: 0; }
+    .card-canvas.fading {
+      opacity: 0;
+    }
 
+    /* Prize banner */
     .prize-banner {
       width: 100%;
       max-width: 480px;
-      background: linear-gradient(135deg, #1a1400, #221c00);
+      background: linear-gradient(135deg, #1a1400, #241c00);
       border: 1px solid var(--gold);
       border-top: 3px solid var(--gold2);
       border-radius: var(--radius);
@@ -718,31 +924,53 @@
       margin-bottom: 20px;
     }
 
-    .prize-banner.visible { display: block; }
-
-    .prize-banner.is-loser {
-      background: linear-gradient(135deg, #0d0d04, #111100);
-      border-color: #1e1e08;
-      border-top-color: var(--lime);
+    .prize-banner.visible {
+      display: block;
     }
 
-    .prize-banner-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 8px; }
-    .prize-banner-icon  { font-size: 3rem; line-height: 1; margin-bottom: 6px; }
+    .prize-banner.is-loser {
+      background: linear-gradient(135deg, #1a0a0a, #1e1010);
+      border-color: #5a1515;
+      border-top-color: var(--red);
+    }
 
-    .prize-banner-name {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      color: var(--gold2);
-      text-shadow: 0 0 20px rgba(240,200,32,0.4);
+    .prize-banner-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .prize-banner-icon {
+      font-size: 3rem;
+      line-height: 1;
       margin-bottom: 6px;
     }
 
-    .prize-banner.is-loser .prize-banner-name { color: var(--muted); font-size: 1rem; }
-    .prize-banner.is-loser .prize-banner-icon { opacity: 0.45; }
+    .prize-banner-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--gold2);
+      text-shadow: 0 0 20px rgba(245, 200, 66, 0.4);
+      margin-bottom: 6px;
+    }
 
-    .prize-banner-claim { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+    .prize-banner.is-loser .prize-banner-name {
+      color: var(--muted);
+      font-size: 1.3rem;
+    }
+
+    .prize-banner.is-loser .prize-banner-icon {
+      opacity: 0.45;
+    }
+
+    .prize-banner-claim {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
     #playAgainBtn {
       width: 100%;
@@ -750,68 +978,85 @@
       padding: 18px;
       border: none;
       border-radius: var(--radius);
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.12em;
       cursor: pointer;
-      background: linear-gradient(135deg, var(--lime) 0%, var(--lime-dark) 100%);
-      color: #000;
-      box-shadow: 0 6px 28px var(--lime-glow);
+      background: linear-gradient(135deg, var(--red) 0%, #7a0000 100%);
+      color: #fff;
+      box-shadow: 0 6px 28px var(--red-glow);
       margin-bottom: 20px;
       transition: transform 0.08s;
       display: none;
     }
 
-    #playAgainBtn:active  { transform: scale(0.97); }
-    #playAgainBtn.visible { display: block; }
+    #playAgainBtn:active {
+      transform: scale(0.97);
+    }
+
+    #playAgainBtn.visible {
+      display: block;
+    }
   </style>
 </head>
 
 <body>
+
   <canvas id="confetti"></canvas>
 
-  <!-- SCREEN 1 — REGISTRATION -->
+  <!-- ══════════════════════════════════════
+     SCREEN 1 — REGISTRATION
+════════════════════════════════════════ -->
   <div class="screen active" id="regScreen">
+
     <div class="top-stripe"></div>
+
     <div class="logo-wrap">
-      <img class="logo-img" src="logo.JPG" alt="Biryanis & Rolls"
+      <img class="logo-img" src="logo.jpeg" alt="Detailing Samurai"
         onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';" />
-      <div class="logo-fallback" id="logoFallback" style="display:none;">🍛</div>
+      <div class="logo-fallback" id="logoFallback" style="display:none;">
+        <div class="lf-text">DETAILING<span>SAMURAI</span></div>
+      </div>
     </div>
-    <div class="brand-name">BIRYANIS &amp; ROLLS</div>
-    <div class="brand-sub">For the Hungry People</div>
+    <div class="brand-name">Detailing Samurai</div>
+    <div class="brand-sub">Reflex Challenge</div>
     <div class="divider"></div>
 
     <div class="reg-card">
       <div class="reg-title">Enter Your Details</div>
       <div class="reg-sub">Fill in your info to start playing. Win the challenge and claim a gift from us!</div>
+
       <div class="form-group">
         <label class="form-label" for="inp-name">Full Name</label>
         <input class="form-input" id="inp-name" type="text" placeholder="Your name" autocomplete="name" />
       </div>
       <div class="form-group">
         <label class="form-label" for="inp-phone">Phone Number</label>
-        <input class="form-input" id="inp-phone" type="tel" placeholder="e.g. 9876543210"
-          autocomplete="tel" inputmode="numeric" maxlength="10" />
+        <input class="form-input" id="inp-phone" type="tel" placeholder="e.g. 9876543210" autocomplete="tel"
+          inputmode="numeric" maxlength="10" />
       </div>
       <button class="btn-submit" id="submitBtn">Let's Play &#9654;</button>
       <div class="submit-status" id="submitStatus"></div>
     </div>
 
-    <footer>Biryanis &amp; Rolls &mdash; For the Hungry People</footer>
+    <footer>Detailing Samurai &mdash; Precision in every detail</footer>
   </div>
 
-  <!-- SCREEN 2 — GAME -->
+  <!-- ══════════════════════════════════════
+     SCREEN 2 — GAME
+════════════════════════════════════════ -->
   <div class="screen" id="gameScreen">
+
     <div class="top-stripe"></div>
+
     <div class="logo-wrap">
-      <img class="logo-img" src="logo.JPG" alt="Biryanis & Rolls" onerror="this.style.display='none';" />
+      <img class="logo-img" src="logo.jpeg" alt="Detailing Samurai" onerror="this.style.display='none';" />
     </div>
-    <div class="brand-name">BIRYANIS &amp; ROLLS</div>
-    <div class="brand-sub">For the Hungry People</div>
+    <div class="brand-name">Detailing Samurai</div>
+    <div class="brand-sub">Reflex Challenge</div>
     <div class="divider"></div>
 
+    <!-- Target card -->
     <div class="target-card">
       <div class="target-label">&#9658; Stop the timer at exactly</div>
       <div class="target-time" id="targetDisplay">--:--</div>
@@ -821,11 +1066,13 @@
       </div>
     </div>
 
+    <!-- Tries row -->
     <div class="tries-row" style="max-width:480px;width:100%;">
       <span>Attempts: <strong id="tryCount">0</strong></span>
       <span id="bestLabel" style="display:none">Best: <strong id="bestVal">—</strong></span>
     </div>
 
+    <!-- Timer -->
     <div class="timer-wrap" id="timerWrap">
       <div class="timer-display" id="timerDisplay">
         <span id="timerSec">00</span><span class="timer-sep">:</span><span id="timerHun">00</span>
@@ -833,10 +1080,12 @@
       <div class="timer-unit">sec &nbsp;:&nbsp; 1/100s</div>
     </div>
 
+    <!-- Button -->
     <div class="btn-wrap">
-      <button id="mainBtn" class="state-start">&#9654;&nbsp; Start Challenge</button>
+      <button id="mainBtn" class="state-start">&#9654;&nbsp; Start Engine</button>
     </div>
 
+    <!-- Result -->
     <div class="result-card" id="resultCard">
       <div class="result-icon" id="resultIcon"></div>
       <div class="result-title" id="resultTitle"></div>
@@ -846,7 +1095,9 @@
         Show this screen to our team to claim your reward. One claim per visit.
       </div>
       <div class="accuracy-label">Accuracy</div>
-      <div class="diff-bar-track"><div class="diff-bar" id="diffBar"></div></div>
+      <div class="diff-bar-track">
+        <div class="diff-bar" id="diffBar"></div>
+      </div>
       <div class="diff-note" id="diffNote"></div>
       <div class="auto-reset-wrap">
         <div class="auto-reset-bar" id="autoResetBar"></div>
@@ -854,6 +1105,7 @@
       </div>
     </div>
 
+    <!-- History -->
     <div class="history-wrap" id="historyWrap" style="display:none">
       <div class="section-head">
         <div class="section-head-line"></div>
@@ -863,17 +1115,21 @@
       <ul class="history-list" id="historyList"></ul>
     </div>
 
-    <footer>Biryanis &amp; Rolls &mdash; For the Hungry People</footer>
+    <footer>Detailing Samurai &mdash; Precision in every detail</footer>
   </div>
 
-  <!-- SCREEN 3 — SCRATCH CARDS -->
+  <!-- ══════════════════════════════════════
+     SCREEN 3 — SCRATCH CARDS
+════════════════════════════════════════ -->
   <div class="screen" id="scratchScreen">
+
     <div class="top-stripe"></div>
+
     <div class="logo-wrap">
-      <img class="logo-img" src="logo.JPG" alt="Biryanis & Rolls" onerror="this.style.display='none';" />
+      <img class="logo-img" src="logo.jpeg" alt="Detailing Samurai" onerror="this.style.display='none';" />
     </div>
-    <div class="brand-name">BIRYANIS &amp; ROLLS</div>
-    <div class="brand-sub">Foodie Champion! &#127942;</div>
+    <div class="brand-name">Detailing Samurai</div>
+    <div class="brand-sub">Warrior Reflexes!</div>
     <div class="divider"></div>
 
     <div class="scratch-header">
@@ -892,32 +1148,41 @@
 
     <button id="playAgainBtn">&#9654; Play Again</button>
 
-    <footer>Biryanis &amp; Rolls &mdash; For the Hungry People</footer>
+    <footer>Detailing Samurai &mdash; Precision in every detail</footer>
   </div>
 
   <script>
-    const SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+    // ── Google Apps Script URL ────────────────────────────────
+    // Paste your deployed Apps Script URL here after setup
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwkWrVjDjOdrsVKklpZN3ZzPkzDLI8t6PLc-_X_yi3JT_r6yMEi0vBQ4SkGgzlyxucMTQ/exec';
 
-    const regScreen  = document.getElementById('regScreen');
+    // ── Registration ─────────────────────────────────────────
+    const regScreen = document.getElementById('regScreen');
     const gameScreen = document.getElementById('gameScreen');
-    const submitBtn  = document.getElementById('submitBtn');
+    const submitBtn = document.getElementById('submitBtn');
     const submitStatus = document.getElementById('submitStatus');
 
-    const IS_TEST = new URLSearchParams(window.location.search).has('test');
-    if (IS_TEST) setTimeout(showScratchScreen, 200);
+    // Test shortcut: ?test in URL skips registration + game and goes straight to scratch cards
+    if (new URLSearchParams(window.location.search).has('test')) {
+      setTimeout(showScratchScreen, 200);
+    }
 
     submitBtn.addEventListener('click', async () => {
-      const name  = document.getElementById('inp-name').value.trim();
+      const name = document.getElementById('inp-name').value.trim();
       const phone = document.getElementById('inp-phone').value.trim();
+
       if (!name)                   { showStatus('Please enter your full name.', 'error'); return; }
       if (!phone)                  { showStatus('Please enter your phone number.', 'error'); return; }
       if (!/^\d{10}$/.test(phone)) { showStatus('Phone number must be exactly 10 digits.', 'error'); return; }
+
       submitBtn.disabled = true;
       showStatus('Saving your details…', '');
+
       try {
         const params = new URLSearchParams({ name, phone });
         await fetch(`${SHEET_URL}?${params}`, { method: 'GET', mode: 'no-cors' });
-      } catch (_) {}
+      } catch (_) { /* no-cors fetch always throws — data still saves */ }
+
       showStatus('', '');
       switchToGame();
     });
@@ -937,47 +1202,65 @@
       }, 450);
     }
 
-    let targetMs = 0, startTime = 0, rafId = null, running = false, tries = 0, bestDiff = Infinity;
+    const TOLERANCE = 0;
+
+    let targetMs = 0;
+    let startTime = 0;
+    let rafId = null;
+    let running = false;
+    let tries = 0;
+    let bestDiff = Infinity;
+
     const $ = id => document.getElementById(id);
 
-    const timerWrap    = $('timerWrap');
+    const timerWrap = $('timerWrap');
     const timerDisplay = $('timerDisplay');
-    const timerSec     = $('timerSec');
-    const timerHun     = $('timerHun');
-    const mainBtn      = $('mainBtn');
-    const resultCard   = $('resultCard');
-    const resultIcon   = $('resultIcon');
-    const resultTitle  = $('resultTitle');
-    const resultSub    = $('resultSub');
-    const giftBox      = $('giftBox');
-    const diffBar      = $('diffBar');
-    const diffNote     = $('diffNote');
+    const timerSec = $('timerSec');
+    const timerHun = $('timerHun');
+    const mainBtn = $('mainBtn');
+    const resultCard = $('resultCard');
+    const resultIcon = $('resultIcon');
+    const resultTitle = $('resultTitle');
+    const resultSub = $('resultSub');
+    const giftBox = $('giftBox');
+    const diffBar = $('diffBar');
+    const diffNote = $('diffNote');
     const autoResetBar = $('autoResetBar');
     const autoResetLabel = $('autoResetLabel');
-    const tryCount     = $('tryCount');
-    const bestLabel    = $('bestLabel');
-    const bestVal      = $('bestVal');
-    const historyWrap  = $('historyWrap');
-    const historyList  = $('historyList');
+    const tryCount = $('tryCount');
+    const bestLabel = $('bestLabel');
+    const bestVal = $('bestVal');
+    const historyWrap = $('historyWrap');
+    const historyList = $('historyList');
     const targetDisplay = $('targetDisplay');
 
-    function init() { resetTimer(); }
+    function init() {
+      const secs = Math.floor(Math.random() * 4) + 3;  // 3–6s
+      const hund = Math.floor(Math.random() * 100);
+      targetMs = secs * 1000 + hund * 10;
+      targetDisplay.textContent = `${pad(secs)}:${pad(hund)}`;
+      resetTimer();
+    }
 
     function resetTimer() {
       const secs = Math.floor(Math.random() * 4) + 3;
       const hund = Math.floor(Math.random() * 100);
       targetMs = secs * 1000 + hund * 10;
       targetDisplay.textContent = `${pad(secs)}:${pad(hund)}`;
+
       running = false;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = null;
+
       timerSec.textContent = '00';
       timerHun.textContent = '00';
       timerDisplay.className = 'timer-display';
       timerWrap.classList.remove('running');
-      mainBtn.textContent = '▶  Start Challenge';
+
+      mainBtn.textContent = '▶  Start Engine';
       mainBtn.className = 'state-start';
       mainBtn.disabled = false;
+
       resultCard.className = 'result-card';
       giftBox.style.display = 'none';
     }
@@ -985,10 +1268,13 @@
     function tick() {
       if (!running) return;
       const elapsed = Date.now() - startTime;
+
       if (elapsed > targetMs + 6000) { stop(elapsed); return; }
+
       const totalH = Math.floor(elapsed / 10);
       timerSec.textContent = pad(Math.floor(totalH / 100));
       timerHun.textContent = pad(totalH % 100);
+
       rafId = requestAnimationFrame(tick);
     }
 
@@ -997,8 +1283,10 @@
       startTime = Date.now();
       timerDisplay.className = 'timer-display running';
       timerWrap.classList.add('running');
+
       mainBtn.textContent = '⬛  STOP!';
       mainBtn.className = 'state-stop';
+
       playStart();
       startTicking();
       rafId = requestAnimationFrame(tick);
@@ -1008,20 +1296,31 @@
       if (!running) return;
       running = false;
       cancelAnimationFrame(rafId);
+
       const elapsed = (forced !== undefined) ? forced : Date.now() - startTime;
       const diff = Math.abs(elapsed - targetMs);
-      const won  = Math.floor(elapsed / 10) === Math.floor(targetMs / 10);
+      const won = Math.floor(elapsed / 10) === Math.floor(targetMs / 10);
+
       tries++;
       tryCount.textContent = tries;
-      if (diff < bestDiff) { bestDiff = diff; bestVal.textContent = diff + 'ms'; bestLabel.style.display = ''; }
+
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestVal.textContent = diff + 'ms';
+        bestLabel.style.display = '';
+      }
+
       const totalH = Math.floor(elapsed / 10);
       timerSec.textContent = pad(Math.floor(totalH / 100));
       timerHun.textContent = pad(totalH % 100);
       timerWrap.classList.remove('running');
+
       timerDisplay.className = 'timer-display ' + (won ? 'won' : 'lost');
+
       mainBtn.disabled = true;
       mainBtn.className = '';
       mainBtn.textContent = won ? '🏆 Winner!' : '✕ Missed';
+
       stopTicking();
       playClick();
       showResult(won, elapsed, diff);
@@ -1034,18 +1333,22 @@
 
     function showResult(won, elapsed, diff) {
       resultCard.className = 'result-card ' + (won ? 'win' : 'lose');
-      resultIcon.textContent  = won ? '🏆' : '🍛';
-      resultTitle.textContent = won ? 'Foodie Champion!' : 'Not Quite!';
+      resultIcon.textContent = won ? '🏆' : '⚡';
+      resultTitle.textContent = won ? 'Warrior Reflexes!' : 'Not Quite!';
+
       const stoppedAt = msToLabel(elapsed);
       const direction = elapsed > targetMs ? 'over' : 'under';
+
       if (won) {
         resultSub.innerHTML = `You stopped at <strong>${stoppedAt}</strong> — only <strong>${diff}ms</strong> off target!`;
       } else {
         resultSub.innerHTML = `You stopped at <strong>${stoppedAt}</strong><br>You were <strong>${diff}ms ${direction}</strong> the target. Try again!`;
       }
+
       const pct = won ? 100 : Math.max(0, 100 - diff / 5);
       setTimeout(() => { diffBar.style.width = pct.toFixed(1) + '%'; }, 60);
       diffNote.textContent = won ? '✓ Exact match!' : `${diff}ms off — try again!`;
+
       if (won) {
         autoResetLabel.textContent = 'Scratch card loading…';
         autoResetBar.classList.remove('running');
@@ -1069,11 +1372,11 @@
       const li = document.createElement('li');
       li.className = 'history-item ' + (won ? 'h-win' : 'h-lose');
       li.innerHTML = `
-        <span class="h-num">#${tries}</span>
-        <span class="h-time">${msToLabel(elapsed)}</span>
-        <span class="h-diff">${diff}ms off</span>
-        <span class="h-res">${won ? '✓ WIN' : '✗ Miss'}</span>
-      `;
+      <span class="h-num">#${tries}</span>
+      <span class="h-time">${msToLabel(elapsed)}</span>
+      <span class="h-diff">${diff}ms off</span>
+      <span class="h-res">${won ? '✓ WIN' : '✗ Miss'}</span>
+    `;
       historyList.prepend(li);
     }
 
@@ -1084,20 +1387,29 @@
 
     function pad(n) { return String(n).padStart(2, '0'); }
 
-    let audioCtx = null, tickTimer = null;
+    // ── Sound Engine ─────────────────────────────────────────
+    let audioCtx = null;
+    let tickTimer = null;
+
     function getCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
+
     function playTick() {
-      const ctx = getCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
       osc.connect(gain); gain.connect(ctx.destination);
-      osc.type = 'sine'; osc.frequency.setValueAtTime(1400, ctx.currentTime);
-      gain.gain.setValueAtTime(0.1, ctx.currentTime);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1200, ctx.currentTime);
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-      osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.05);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.05);
     }
+
     function startTicking() {
       stopTicking();
       function scheduleTick() {
@@ -1109,64 +1421,246 @@
       }
       scheduleTick();
     }
-    function stopTicking() { if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; } }
-    function playStart() {
-      const ctx = getCtx(), t = ctx.currentTime;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.type = 'square'; osc.frequency.setValueAtTime(220, t); osc.frequency.exponentialRampToValueAtTime(880, t + 0.3);
-      gain.gain.setValueAtTime(0.25, t); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
-      osc.start(t); osc.stop(t + 0.55);
-      const osc2 = ctx.createOscillator(), gain2 = ctx.createGain();
-      osc2.connect(gain2); gain2.connect(ctx.destination);
-      osc2.type = 'square'; osc2.frequency.setValueAtTime(440, t + 0.15); osc2.frequency.exponentialRampToValueAtTime(1760, t + 0.45);
-      gain2.gain.setValueAtTime(0.15, t + 0.15); gain2.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-      osc2.start(t + 0.15); osc2.stop(t + 0.6);
-    }
-    function playClick() {
-      const ctx = getCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.type = 'square'; osc.frequency.setValueAtTime(800, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.08);
-      gain.gain.setValueAtTime(0.3, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
-      osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.12);
-    }
-    function playWin() {
-      const ctx = getCtx();
-      [523, 659, 784, 1047].forEach((freq, i) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.type = 'square'; osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.12);
-        gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.12); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.12 + 0.3);
-        osc.start(ctx.currentTime + i * 0.12); osc.stop(ctx.currentTime + i * 0.12 + 0.35);
-      });
-    }
-    function playMiss() {
-      const ctx = getCtx(), osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(400, ctx.currentTime); osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.35);
-      gain.gain.setValueAtTime(0.25, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
-      osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.42);
+
+    function stopTicking() {
+      if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; }
     }
 
+    function makeDistortionCurve(amount) {
+      const n = 512, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((Math.PI + amount) * x) / (Math.PI + amount * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function makeNoise(duration) {
+      const len = Math.floor(audioCtx.sampleRate * duration);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      return src;
+    }
+
+    function playStart() {
+      const ctx = getCtx();
+      const t = ctx.currentTime;
+
+      // ── 1. Electrical click (key turn) ──
+      const click = ctx.createOscillator();
+      click.type = 'square';
+      click.frequency.value = 90;
+      const clickGain = ctx.createGain();
+      clickGain.gain.setValueAtTime(0.5, t);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      click.connect(clickGain); clickGain.connect(ctx.destination);
+      click.start(t); click.stop(t + 0.05);
+
+      // ── 2. Starter motor whirr (0.03s – 0.82s) ──
+      const starter = ctx.createOscillator();
+      starter.type = 'sawtooth';
+      starter.frequency.setValueAtTime(210, t + 0.03);
+      starter.frequency.linearRampToValueAtTime(195, t + 0.80);
+
+      const starterBP = ctx.createBiquadFilter();
+      starterBP.type = 'bandpass';
+      starterBP.frequency.value = 1400;
+      starterBP.Q.value = 4;
+
+      const starterGain = ctx.createGain();
+      starterGain.gain.setValueAtTime(0, t + 0.03);
+      starterGain.gain.linearRampToValueAtTime(0.28, t + 0.10);
+      starterGain.gain.setValueAtTime(0.28, t + 0.75);
+      starterGain.gain.linearRampToValueAtTime(0, t + 0.85);
+
+      starter.connect(starterBP); starterBP.connect(starterGain);
+      starterGain.connect(ctx.destination);
+      starter.start(t + 0.03); starter.stop(t + 0.88);
+
+      // ── 3. Crank thuds — 5 individual cylinder attempts ──
+      for (let i = 0; i < 5; i++) {
+        const at = t + 0.06 + i * 0.135;
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(70, at);
+        osc.frequency.exponentialRampToValueAtTime(28, at + 0.11);
+
+        const dist = ctx.createWaveShaper();
+        dist.curve = makeDistortionCurve(180);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.35 + i * 0.06, at);
+        g.gain.exponentialRampToValueAtTime(0.001, at + 0.13);
+
+        osc.connect(dist); dist.connect(g); g.connect(ctx.destination);
+        osc.start(at); osc.stop(at + 0.15);
+      }
+
+      // ── 4. Engine catch burst (0.72s) ──
+      const burstNoise = makeNoise(0.5);
+      const burstLP = ctx.createBiquadFilter();
+      burstLP.type = 'lowpass';
+      burstLP.frequency.setValueAtTime(600, t + 0.72);
+      burstLP.frequency.linearRampToValueAtTime(2400, t + 0.95);
+
+      const burstGain = ctx.createGain();
+      burstGain.gain.setValueAtTime(0, t + 0.72);
+      burstGain.gain.linearRampToValueAtTime(1.1, t + 0.78);
+      burstGain.gain.linearRampToValueAtTime(0.6, t + 0.95);
+      burstGain.gain.linearRampToValueAtTime(0, t + 1.20);
+
+      burstNoise.connect(burstLP); burstLP.connect(burstGain);
+      burstGain.connect(ctx.destination);
+      burstNoise.start(t + 0.72); burstNoise.stop(t + 1.25);
+
+      // ── 5. Engine body — revs up then settles to idle ──
+      const engine = ctx.createOscillator();
+      engine.type = 'sawtooth';
+      engine.frequency.setValueAtTime(42, t + 0.72);
+      engine.frequency.linearRampToValueAtTime(130, t + 1.15); // hard rev
+      engine.frequency.linearRampToValueAtTime(58, t + 2.10); // settle
+      engine.frequency.linearRampToValueAtTime(50, t + 3.00); // idle
+
+      const engDist = ctx.createWaveShaper();
+      engDist.curve = makeDistortionCurve(350);
+      engDist.oversample = '2x';
+
+      const engLP = ctx.createBiquadFilter();
+      engLP.type = 'lowpass';
+      engLP.frequency.setValueAtTime(700, t + 0.72);
+      engLP.frequency.linearRampToValueAtTime(3000, t + 1.15);
+      engLP.frequency.linearRampToValueAtTime(1100, t + 2.50);
+
+      // AM: cylinder chug modulates engine amplitude
+      const cylMod = ctx.createOscillator();
+      cylMod.type = 'sawtooth';
+      cylMod.frequency.setValueAtTime(42, t + 0.72);
+      cylMod.frequency.linearRampToValueAtTime(130, t + 1.15);
+      cylMod.frequency.linearRampToValueAtTime(58, t + 2.10);
+      cylMod.frequency.linearRampToValueAtTime(50, t + 3.00);
+
+      const cylDepth = ctx.createGain();
+      cylDepth.gain.setValueAtTime(0.38, t + 0.72);
+      cylDepth.gain.linearRampToValueAtTime(0.42, t + 1.15);
+      cylDepth.gain.linearRampToValueAtTime(0.30, t + 2.50);
+
+      const engGain = ctx.createGain();
+      engGain.gain.setValueAtTime(0.55, t + 0.72);
+      engGain.gain.linearRampToValueAtTime(0.82, t + 1.15);
+      engGain.gain.linearRampToValueAtTime(0.48, t + 2.10);
+      engGain.gain.linearRampToValueAtTime(0, t + 3.10);
+
+      cylMod.connect(cylDepth);
+      cylDepth.connect(engGain.gain);    // AM modulation
+
+      engine.connect(engDist); engDist.connect(engLP);
+      engLP.connect(engGain); engGain.connect(ctx.destination);
+
+      // ── 6. Exhaust / intake noise texture ──
+      const exhaust = makeNoise(2.5);
+      const exhaustHP = ctx.createBiquadFilter();
+      exhaustHP.type = 'highpass';
+      exhaustHP.frequency.value = 80;
+
+      const exhaustLP = ctx.createBiquadFilter();
+      exhaustLP.type = 'lowpass';
+      exhaustLP.frequency.setValueAtTime(400, t + 0.72);
+      exhaustLP.frequency.linearRampToValueAtTime(1800, t + 1.15);
+      exhaustLP.frequency.linearRampToValueAtTime(700, t + 2.50);
+
+      const exhaustGain = ctx.createGain();
+      exhaustGain.gain.setValueAtTime(0, t + 0.72);
+      exhaustGain.gain.linearRampToValueAtTime(0.45, t + 0.85);
+      exhaustGain.gain.linearRampToValueAtTime(0.55, t + 1.15);
+      exhaustGain.gain.linearRampToValueAtTime(0.18, t + 2.10);
+      exhaustGain.gain.linearRampToValueAtTime(0, t + 3.10);
+
+      exhaust.connect(exhaustHP); exhaustHP.connect(exhaustLP);
+      exhaustLP.connect(exhaustGain); exhaustGain.connect(ctx.destination);
+
+      engine.start(t + 0.72); engine.stop(t + 3.2);
+      cylMod.start(t + 0.72); cylMod.stop(t + 3.2);
+      exhaust.start(t + 0.72); exhaust.stop(t + 3.2);
+    }
+
+    function playClick() {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(600, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(80, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.4, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.12);
+    }
+
+    function playWin() {
+      const ctx = getCtx();
+      const notes = [523, 659, 784, 1047]; // C5 E5 G5 C6
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.13);
+        gain.gain.setValueAtTime(0.35, ctx.currentTime + i * 0.13);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.13 + 0.35);
+        osc.start(ctx.currentTime + i * 0.13);
+        osc.stop(ctx.currentTime + i * 0.13 + 0.38);
+      });
+    }
+
+    function playMiss() {
+      const ctx = getCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(300, ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(100, ctx.currentTime + 0.35);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.start(ctx.currentTime);
+      osc.stop(ctx.currentTime + 0.42);
+    }
+
+    // ── Confetti ─────────────────────────────────────────────
     function confetti() {
-      const cv = $('confetti'), ctx = cv.getContext('2d');
-      cv.width = window.innerWidth; cv.height = window.innerHeight;
-      const palette = ['#c8d62e', '#f0e040', '#ffffff', '#80ffb0', '#ffcc00', '#d4e157'];
+      const cv = $('confetti');
+      const ctx = cv.getContext('2d');
+      cv.width = window.innerWidth;
+      cv.height = window.innerHeight;
+
+      const palette = ['#e01515', '#c9a020', '#f5c842', '#d0d0d0', '#ffffff', '#3ddc97'];
       const pieces = Array.from({ length: 140 }, () => ({
-        x: Math.random() * cv.width, y: Math.random() * -cv.height * 0.5 - 10,
-        w: Math.random() * 10 + 4, h: Math.random() * 5 + 3,
+        x: Math.random() * cv.width,
+        y: Math.random() * -cv.height * 0.5 - 10,
+        w: Math.random() * 10 + 4,
+        h: Math.random() * 5 + 3,
         color: palette[Math.floor(Math.random() * palette.length)],
-        angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.18,
-        vx: (Math.random() - 0.5) * 3.5, vy: Math.random() * 4 + 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.18,
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: Math.random() * 4 + 2,
       }));
+
       function draw() {
         ctx.clearRect(0, 0, cv.width, cv.height);
         let any = false;
         pieces.forEach(p => {
           p.x += p.vx; p.y += p.vy; p.angle += p.spin;
           if (p.y < cv.height + 20) any = true;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle);
-          ctx.fillStyle = p.color; ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
           ctx.restore();
         });
         if (any) requestAnimationFrame(draw);
@@ -1175,41 +1669,54 @@
       draw();
     }
 
+    // ── Scratch Card System ──────────────────────────────────
     const DEFAULT_PRIZES = [
-      { icon: '🍛', name: 'Free Biryani' },
-      { icon: '🌯', name: 'Free Roll' },
-      { icon: '🥤', name: 'Free Cold Drink' },
-      { icon: '🍗', name: 'Free Chicken Piece' },
+      { icon: '🌸', name: '10ml Perfume' },
+      { icon: '🧴', name: 'Microfiber Cloth' },
+      { icon: '🌀', name: 'Free Vacuum Next Wash' },
       { icon: '💵', name: '₹50 Cash Back' },
-      { icon: '🎁', name: 'Combo Meal Deal' },
-      { icon: '🍽️', name: 'Free Dessert' },
-      { icon: '🎫', name: '10% Off Next Visit' },
-      { icon: '👑', name: 'VIP Loyalty Card' },
+      { icon: '✨', name: 'Dashboard Polish Next Wash' },
+      { icon: '🛡️', name: '30% Off Ceramic Coating' },
+      { icon: '🗝️', name: 'Samurai Keychain' },
+      { icon: '🧢', name: 'Samurai Cap' },
+      { icon: '🚗', name: 'Remote Control Car' },
     ];
+
+    const IS_TEST = new URLSearchParams(window.location.search).has('test');
 
     async function loadPrizes() {
       const LOSER = { icon: '😔', name: 'Sorry! No Gift\nThis Time', winner: false, row: null };
-      if (IS_TEST) return [...DEFAULT_PRIZES.map(p => ({ ...p, winner: true, row: null })), LOSER];
+
+      // In test mode, skip sheet and use all defaults so every prize is visible
+      if (IS_TEST) {
+        return [...DEFAULT_PRIZES.map(p => ({ ...p, winner: true, row: null })), LOSER];
+      }
+
+      // Try Google Sheets
       if (SHEET_URL && SHEET_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
         try {
-          const res = await fetch(`${SHEET_URL}?action=getPrizes`);
+          const res  = await fetch(`${SHEET_URL}?action=getPrizes`);
           const data = await res.json();
           if (data.prizes && Array.isArray(data.prizes) && data.prizes.length === 9) {
+            // quantity > 0 = real prize; quantity = 0 = sorry card
             const cards = data.prizes.map(p => p.quantity > 0
-              ? { icon: p.icon, name: p.name, winner: true, row: p.row }
+              ? { icon: p.icon, name: p.name, winner: true,  row: p.row }
               : { ...LOSER }
             );
             return [...cards, LOSER];
           }
         } catch(_) {}
       }
+
+      // Fallback: built-in defaults (all winner, no quantity tracking)
       return [...DEFAULT_PRIZES.map(p => ({ ...p, winner: true, row: null })), LOSER];
     }
 
     let scratchDone = false;
 
     function showScratchScreen() {
-      const gameScr = $('gameScreen'), scratchScr = $('scratchScreen');
+      const gameScr = $('gameScreen');
+      const scratchScr = $('scratchScreen');
       gameScr.classList.add('fade-out');
       setTimeout(async () => {
         gameScr.classList.remove('active', 'fade-out');
@@ -1225,59 +1732,97 @@
       scratchDone = false;
       $('prizeBanner').className = 'prize-banner';
       $('playAgainBtn').className = '';
+
       const prizes = (await loadPrizes()).sort(() => Math.random() - 0.5);
+
       prizes.forEach((prize, i) => {
         const item = document.createElement('div');
         item.className = 'card-item';
+
         const prizeDiv = document.createElement('div');
         prizeDiv.className = 'card-prize' + (prize.winner ? '' : ' is-loser');
-        prizeDiv.innerHTML = `<div class="card-prize-icon">${prize.icon}</div><div class="card-prize-name">${prize.name.replace('\n','<br>')}</div>`;
+        prizeDiv.innerHTML =
+          `<div class="card-prize-icon">${prize.icon}</div>` +
+          `<div class="card-prize-name">${prize.name.replace('\n', '<br>')}</div>`;
+
         const numDiv = document.createElement('div');
         numDiv.className = 'card-num';
         numDiv.textContent = '#' + (i + 1);
+
         const canvas = document.createElement('canvas');
         canvas.className = 'card-canvas';
-        item.appendChild(prizeDiv); item.appendChild(numDiv); item.appendChild(canvas);
+
+        item.appendChild(prizeDiv);
+        item.appendChild(numDiv);
+        item.appendChild(canvas);
         grid.appendChild(item);
+
+        // Delay so layout is computed before reading dimensions
         setTimeout(() => initCardCanvas(canvas, item, prize), 80);
       });
     }
 
     function initCardCanvas(canvas, item, prize) {
-      const w = item.offsetWidth || 150, h = item.offsetHeight || 100;
-      canvas.width = w; canvas.height = h;
+      const w = item.offsetWidth || 150;
+      const h = item.offsetHeight || 100;
+      canvas.width = w;
+      canvas.height = h;
+
       const ctx = canvas.getContext('2d');
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, '#1a1a00'); grad.addColorStop(0.35, '#2a2a00');
-      grad.addColorStop(0.65, '#1e1e00'); grad.addColorStop(1, '#0e0e00');
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(200,214,46,0.25)';
-      ctx.font = `bold ${Math.floor(h * 0.28)}px Orbitron, sans-serif`;
-      ctx.fillText('B&R', w / 2, h / 2 - 6);
-      ctx.font = `${Math.floor(h * 0.12)}px Rajdhani, sans-serif`;
-      ctx.fillStyle = 'rgba(200,214,46,0.18)';
+      grad.addColorStop(0, '#b8b8b8');
+      grad.addColorStop(0.35, '#e4e4e4');
+      grad.addColorStop(0.65, '#c8c8c8');
+      grad.addColorStop(1, '#989898');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(0,0,0,0.20)';
+      ctx.font = `bold ${Math.floor(h * 0.30)}px Bebas Neue, sans-serif`;
+      ctx.fillText('DS', w / 2, h / 2 - 6);
+      ctx.font = `${Math.floor(h * 0.13)}px Rajdhani, sans-serif`;
       ctx.fillText('SCRATCH HERE', w / 2, h - 11);
-      let active = false, lx = 0, ly = 0;
+
+      let active = false;
+      let lx = 0, ly = 0;
+
       function xy(e) {
-        const r = canvas.getBoundingClientRect(), s = e.touches ? e.touches[0] : e;
-        return { x: (s.clientX - r.left) * (w / r.width), y: (s.clientY - r.top) * (h / r.height) };
+        const r = canvas.getBoundingClientRect();
+        const s = e.touches ? e.touches[0] : e;
+        return {
+          x: (s.clientX - r.left) * (w / r.width),
+          y: (s.clientY - r.top) * (h / r.height),
+        };
       }
+
       function doScratch(e) {
         if (!active || scratchDone) return;
         e.preventDefault();
         const p = xy(e);
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.lineWidth = w * 0.30; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p.x, p.y); ctx.stroke();
-        ctx.beginPath(); ctx.arc(p.x, p.y, w * 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.lineWidth = w * 0.30;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, w * 0.15, 0, Math.PI * 2);
+        ctx.fill();
         lx = p.x; ly = p.y;
         checkThreshold(canvas, item, prize);
       }
+
       function begin(e) {
         if (scratchDone) return;
-        active = true; const p = xy(e); lx = p.x; ly = p.y; doScratch(e);
+        active = true;
+        const p = xy(e);
+        lx = p.x; ly = p.y;
+        doScratch(e);
       }
+
       canvas.addEventListener('mousedown', begin);
       canvas.addEventListener('mousemove', doScratch);
       canvas.addEventListener('mouseup', () => { active = false; });
@@ -1290,44 +1835,68 @@
       const ctx = canvas.getContext('2d');
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
-      for (let i = 3; i < data.length; i += 4) { if (data[i] < 128) cleared++; }
-      if (cleared / (canvas.width * canvas.height) > 0.38) revealChosenCard(item, canvas, prize);
+      for (let i = 3; i < data.length; i += 4) {
+        if (data[i] < 128) cleared++;
+      }
+      if (cleared / (canvas.width * canvas.height) > 0.38) {
+        revealChosenCard(item, canvas, prize); // async, fire and forget
+      }
     }
 
     async function revealChosenCard(item, canvas, prize) {
       if (scratchDone) return;
       scratchDone = true;
+
+      // Fade out this card's foil fully
       canvas.classList.add('fading');
       setTimeout(() => { canvas.style.display = 'none'; }, 380);
       item.classList.add('scratched');
+
+      // If winner, try to claim a gift from the sheet
       let finalPrize = prize;
       if (prize.winner && prize.row && SHEET_URL && SHEET_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
         try {
-          const res = await fetch(`${SHEET_URL}?action=claimGift&row=${prize.row}`);
+          const res  = await fetch(`${SHEET_URL}?action=claimGift&row=${prize.row}`);
           const data = await res.json();
-          if (!data.claimed) finalPrize = { icon: '😔', name: 'Sorry! This Gift\nJust Ran Out', winner: false };
-        } catch(_) {}
+          if (!data.claimed) {
+            // Prize ran out between page load and scratch — show sorry
+            finalPrize = { icon: '😔', name: 'Sorry! This Gift\nJust Ran Out', winner: false };
+          }
+        } catch(_) { /* network error — allow prize (fail open) */ }
       }
+
+      // Prize banner
       const isWinner = finalPrize.winner;
-      $('prizeBannerIcon').textContent  = finalPrize.icon;
-      $('prizeBannerName').textContent  = finalPrize.name.replace('\n', ' ');
+      $('prizeBannerIcon').textContent = finalPrize.icon;
+      $('prizeBannerName').textContent = finalPrize.name.replace('\n', ' ');
       $('prizeBannerClaim').textContent = isWinner
         ? 'Show this screen to our team to claim your prize! One claim per visit.'
         : 'Better luck next time! Come back on your next visit.';
-      $('prizeBanner').className = 'prize-banner visible' + (isWinner ? '' : ' is-loser');
+      const banner = $('prizeBanner');
+      banner.className = 'prize-banner visible' + (isWinner ? '' : ' is-loser');
+
+      // Auto-reveal remaining cards with stagger
       const others = Array.from($('cardsGrid').querySelectorAll('.card-item')).filter(el => el !== item);
       others.forEach((el, idx) => {
         setTimeout(() => {
           const c = el.querySelector('.card-canvas');
-          if (c) { c.classList.add('fading'); setTimeout(() => { c.style.display = 'none'; }, 370); }
+          if (c) {
+            c.classList.add('fading');
+            setTimeout(() => { c.style.display = 'none'; }, 370);
+          }
           el.classList.add('scratched');
         }, 200 + idx * 110);
       });
-      setTimeout(() => { $('playAgainBtn').className = 'visible'; }, 200 + others.length * 110 + 500);
+
+      // Show Play Again after all reveals
+      setTimeout(() => {
+        $('playAgainBtn').className = 'visible';
+      }, 200 + others.length * 110 + 500);
     }
 
     $('playAgainBtn').addEventListener('click', () => {
-      const scratchScr = $('scratchScreen'), gameScr = $('gameScreen');
+      const scratchScr = $('scratchScreen');
+      const gameScr = $('gameScreen');
       scratchScr.classList.add('fade-out');
       setTimeout(() => {
         scratchScr.classList.remove('active', 'fade-out');
@@ -1340,4 +1909,5 @@
     init();
   </script>
 </body>
+
 </html>
